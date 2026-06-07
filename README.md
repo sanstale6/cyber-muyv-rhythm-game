@@ -1,48 +1,23 @@
-# Easy Zip
-`v1.0`
-Write multiple files to a zip.
+# cyber-muyv-rhythm-game
 
-Ideal for save systems + level editors. 
+这是一个我学习 Godot 和音游开发时做着玩的练手项目（持续实验中）。
 
-Autoconverts:
-- Dictionary -> (.json or .var) -> bytes
-- String -> bytes
-- Image -> (.png, .jpg/jpeg, .webp, .svg) -> bytes
-- Resource -> (.tres or .res) -> bytes
-- Node -> (.tscn or .scn) -> bytes
+## 项目简介
+- 引擎：Godot 4.x
+- 类型：四轨下落式节奏游戏原型
+- 当前目标：实现从 Malody `.mcz` 谱面包加载音乐与谱面，并完成基础判定与游玩流程
 
-Saving files as `file.json` will use `JSON.stringify`, while `file.var` will use Godots `var_to_str` which supports built in formats.
+## 当前功能
+- 从文件选择器导入 `.mcz` 文件
+- 解析 `.mc` 谱面 JSON
+- 读取 `.ogg` 音频并播放
+- 基础游玩场景、判定文本特效、暂停界面
+- 支持自动游玩（Autoplay）开关
 
-# Usage
-## Writing
-```gd
-Zip.write("user://data.zip", {
-	"version.txt": "123",
-	"state.json": {"score": 10, "position": [0.0, 0.0]},
-	"state.var": {"score": 10, "position": Vector2(0.0, 0.0)},
-	"image.webp": Image,
-	"bytes.data": PackedByteArray(),
-	"current_scene.tscn": get_tree().current_scene,
-})
-```
-**kwargs**
-- `lossy`: (bool) Used for .webp
-- `quality`: (float) Used for .jpg & .webp
-- `flags`: (ResourceSave.FLAG_) Used for saving resources
+## 如何运行
+1. 使用 Godot 4.x 打开项目目录：
+   `/tmp/workspace/sanstale6/cyber-muyv-rhythm-game`
+2. 运行主场景后，在主界面选择并加载 `.mcz` 谱面包。
 
-## Reading
-```gd
-var current_scene = Zip.read("user://data.zip", "current_scene.tscn")
-```
-## Other
-```gd
-# For kwargs look above.
-# You don't have to call await before it, but it's ideal.
-await Zip.write_screenshot("user://data.slot", get_viewport(), "name_and_ext.jpeg", shrink, kwargs)
-
-# List of files you want removed from the zip.
-Zip.remove("user://data.slot", ["file.json", "screenshot.jpg"])
-
-# Exactly like write() but preserves the previous content if it exists.
-Zip.append("user://data.slot", {"image.jpg": image})
-
+## 说明
+这个仓库主要用于学习和实验，代码结构与功能会持续调整，不保证稳定性或完整性。
