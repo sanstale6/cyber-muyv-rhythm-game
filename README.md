@@ -15,8 +15,7 @@
 - 支持自动游玩（Autoplay）开关
 
 ## 如何运行
-1. 使用 Godot 4.x 打开项目目录：
-   `/tmp/workspace/sanstale6/cyber-muyv-rhythm-game`
+1. 使用 Godot 4.x 打开本仓库根目录。
 2. 运行主场景后，在主界面选择并加载 `.mcz` 谱面包。
 
 ## 说明
