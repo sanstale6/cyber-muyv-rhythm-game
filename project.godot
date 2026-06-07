@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="cyber_muyv_new"
+run/main_scene="uid://cphb2lp5hs8kc"
+config/features=PackedStringArray("4.6", "Mobile")
+config/icon="uid://yu2eyaivd5r4"
+
+[autoload]
+
+GameManager="*res://scripts/game_manager.gd"
+MuyvLoader="*res://scripts/muyv_loader.gd"
+SceneChanger="*uid://pk7k8ve01o43"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/vsync/vsync_mode=0
+
+[input_devices]
+
+buffering/agile_event_flushing=true
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="mobile"

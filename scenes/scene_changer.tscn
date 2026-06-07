@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://pk7k8ve01o43"]
+
+[ext_resource type="Script" uid="uid://tuon2bx3gvfy" path="res://scripts/scene_changer.gd" id="1_6xg6a"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xieu0"]
+font_size = 63
+font_color = Color(0.932434, 0.9251371, 7.70092e-07, 1)
+
+[sub_resource type="Animation" id="Animation_p1hsj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6xg6a"]
+resource_name = "scene_change"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r0gix"]
+resource_name = "scene_change_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r0gix"]
+_data = {
+&"RESET": SubResource("Animation_p1hsj"),
+&"scene_change": SubResource("Animation_6xg6a"),
+&"scene_change_out": SubResource("Animation_r0gix")
+}
+
+[node name="scene_changer" type="Node2D" unique_id=423000968]
+modulate = Color(1, 1, 1, 0)
+z_index = 100
+script = ExtResource("1_6xg6a")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=809861766]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1685651307]
+z_index = 75
+offset_left = -164.0
+offset_top = -130.00002
+offset_right = -124.0
+offset_bottom = -90.000015
+scale = Vector2(39.409077, 25.474028)
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1631982006]
+z_index = 100
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -429.0
+offset_top = -143.0
+offset_right = -62.0
+offset_bottom = -56.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+text = "佛祖祈祷中..."
+label_settings = SubResource("LabelSettings_xieu0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1926453101]
+libraries/ = SubResource("AnimationLibrary_r0gix")
+speed_scale = 3.0

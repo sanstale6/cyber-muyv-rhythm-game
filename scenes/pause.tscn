@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://btycbixkre63f"]
+
+[ext_resource type="Texture2D" uid="uid://ljugi6qd01ks" path="res://sprites/panel.png" id="1_aicil"]
+[ext_resource type="Script" uid="uid://do65i8u0kgwov" path="res://scenes/pause.gd" id="1_jn4bt"]
+[ext_resource type="Texture2D" uid="uid://f0b2ak7bi0hw" path="res://sprites/exitRight.png" id="2_jn4bt"]
+[ext_resource type="Texture2D" uid="uid://wrxf3x6r180u" path="res://sprites/return.png" id="3_r1fnm"]
+[ext_resource type="Texture2D" uid="uid://bm30bypku8vtx" path="res://sprites/resume.png" id="4_wen6a"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cml1b"]
+texture = ExtResource("1_aicil")
+texture_margin_left = 41.0
+texture_margin_top = 41.0
+texture_margin_right = 41.0
+texture_margin_bottom = 41.0
+
+[sub_resource type="Animation" id="Animation_jn4bt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.5882353)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_wen6a"]
+resource_name = "turn_down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.47058824), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_r1fnm"]
+resource_name = "turn_up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.47058824)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wen6a"]
+_data = {
+&"RESET": SubResource("Animation_jn4bt"),
+&"turn_down": SubResource("Animation_wen6a"),
+&"turn_up": SubResource("Animation_r1fnm")
+}
+
+[node name="pause" type="CanvasLayer" unique_id=899705217]
+layer = 50
+visible = false
+script = ExtResource("1_jn4bt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=951801696]
+z_index = 25
+offset_left = -216.0
+offset_top = -91.0
+offset_right = -176.0
+offset_bottom = -51.0
+scale = Vector2(39.707638, 21.22817)
+color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="Panel" parent="." unique_id=783723201]
+modulate = Color(1, 1, 1, 0.5882353)
+z_index = 50
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -75.0
+offset_right = 225.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_cml1b")
+
+[node name="exit" type="TextureButton" parent="Panel" unique_id=1495577706]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 47.0
+offset_top = -56.0
+offset_right = 147.0
+offset_bottom = 44.0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_jn4bt")
+
+[node name="retry" type="TextureButton" parent="Panel" unique_id=1957919169]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -56.0
+offset_right = 50.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_r1fnm")
+
+[node name="resume" type="TextureButton" parent="Panel" unique_id=213139744]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 330.0
+offset_top = -25.0
+offset_right = 380.0
+offset_bottom = 25.0
+grow_vertical = 2
+scale = Vector2(1.7867465, 1.7867465)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4_wen6a")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1002991671]
+libraries/ = SubResource("AnimationLibrary_wen6a")
+speed_scale = 10.0
+
+[connection signal="pressed" from="Panel/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Panel/retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="Panel/resume" to="." method="_on_resume_pressed"]

@@ -1,0 +1,15 @@
+[gd_scene load_steps=6 format=3 uid="uid://h7jqnb7jgorv"]
+
+[ext_resource type="Script" uid="uid://brvaw12dtu5x2" path="res://scripts/judge_text_fx_pool.gd" id="1_b3vne"]
+[ext_resource type="Texture2D" uid="uid://uvn4ufgnepsp" path="res://sprites/perfect.png" id="2_6jglc"]
+[ext_resource type="PackedScene" uid="uid://c7s531drj1o0x" path="res://scenes/judge_text_fx.tscn" id="2_w3yny"]
+[ext_resource type="Texture2D" uid="uid://c6sl45q5dhjh7" path="res://sprites/good.png" id="3_w3yny"]
+[ext_resource type="Texture2D" uid="uid://bgytdsy0nb6hi" path="res://sprites/miss.png" id="4_c4moh"]
+
+[node name="judge_text_fx_pool" type="Node2D"]
+script = ExtResource("1_b3vne")
+fx_scene = ExtResource("2_w3yny")
+preload_count = 6
+tex_perfect = ExtResource("2_6jglc")
+tex_good = ExtResource("3_w3yny")
+tex_miss = ExtResource("4_c4moh")

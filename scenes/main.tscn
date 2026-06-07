@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://cphb2lp5hs8kc"]
+
+[ext_resource type="Script" uid="uid://wr8ntw5nu6go" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://ckmiluqr0oioj" path="res://sprites/god.webp" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://bjw4vhsnfd8wa" path="res://sprites/button.png" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://crq4r73w3ff75" path="res://scenes/setting.tscn" id="4_jyhfs"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_o5qli"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_o5qli"]
+font_size = 113
+
+[sub_resource type="LabelSettings" id="LabelSettings_0wfyh"]
+font_size = 36
+font_color = Color(0.42480087, 0.42366824, 3.85046e-07, 1)
+outline_color = Color(0.48249334, 0.47208488, 1.92523e-07, 1)
+
+[sub_resource type="Animation" id="Animation_0wfyh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(397, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_sugp2"]
+resource_name = "label_floating"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(345, 0), Vector2(345, 160)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jyhfs"]
+_data = {
+&"RESET": SubResource("Animation_0wfyh"),
+&"label_floating": SubResource("Animation_sugp2")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_sugp2"]
+font_size = 176
+font_color = Color(0.4892608, 0.4889968, 0, 1)
+outline_size = 13
+
+[node name="main" type="Node2D" unique_id=2093889895]
+script = ExtResource("1_0wfyh")
+metadata/_edit_horizontal_guides_ = [313.0]
+metadata/_edit_vertical_guides_ = [574.0]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1427105344]
+offset_left = -168.0
+offset_top = -83.0
+offset_right = -128.0
+offset_bottom = -43.0
+scale = Vector2(37.379547, 21.879278)
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="god" type="Sprite2D" parent="." unique_id=1456782646]
+modulate = Color(1, 1, 1, 0.47843137)
+position = Vector2(572.34, 319.56226)
+scale = Vector2(2.3197758, 2.3197758)
+texture = ExtResource("1_o5qli")
+
+[node name="PointLight2D" type="PointLight2D" parent="god" unique_id=1103376038]
+position = Vector2(2.0087986, 6.2237644)
+scale = Vector2(0.4310761, 0.4310761)
+energy = 1.09
+texture = ExtResource("1_o5qli")
+texture_scale = 2.42
+
+[node name="title" type="Node2D" parent="." unique_id=1926501238]
+
+[node name="Label" type="Label" parent="title" unique_id=928419834]
+material = SubResource("CanvasItemMaterial_o5qli")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 397.0
+offset_right = 849.0
+offset_bottom = 155.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.3157345, 1.3157345)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+text = "电子木鱼"
+label_settings = SubResource("LabelSettings_o5qli")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="title/Label" unique_id=1313879196]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 126.0
+offset_right = 317.0
+offset_bottom = 176.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "观音菩萨版"
+label_settings = SubResource("LabelSettings_0wfyh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="title" unique_id=716283263]
+root_node = NodePath("../Label")
+libraries/ = SubResource("AnimationLibrary_jyhfs")
+autoplay = &"label_floating"
+speed_scale = 1.5
+
+[node name="chart_load_button" type="Button" parent="." unique_id=885927816]
+light_mask = 0
+offset_left = -86.99997
+offset_top = -158.0
+offset_right = 1237.0
+offset_bottom = 1130.0
+scale = Vector2(0.22756934, 0.26848876)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("3_sugp2")
+flat = true
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="chart_load_button" unique_id=154643518]
+layout_mode = 0
+offset_left = 306.06458
+offset_top = 521.08984
+offset_right = 1010.0646
+offset_bottom = 762.08984
+text = "加载谱面"
+label_settings = SubResource("LabelSettings_sugp2")
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1831737783]
+title = "Open a File"
+file_mode = 0
+access = 2
+show_hidden_files = true
+use_native_dialog = true
+
+[node name="setting" parent="." unique_id=905718197 instance=ExtResource("4_jyhfs")]
+
+[connection signal="pressed" from="chart_load_button" to="." method="_on_chart_load_button_pressed"]
+[connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]

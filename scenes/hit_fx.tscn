@@ -1,0 +1,100 @@
+[gd_scene load_steps=7 format=3 uid="uid://gcefrsixobw7"]
+
+[ext_resource type="Script" uid="uid://dyfjk024f66x3" path="res://scripts/hit_fx.gd" id="1_b8bno"]
+[ext_resource type="Texture2D" uid="uid://bx47r7colmcv" path="res://sprites/round_empty.svg" id="1_bpp0j"]
+[ext_resource type="Texture2D" uid="uid://muib32qnuhp1" path="res://sprites/round_full.svg" id="2_b8bno"]
+
+[sub_resource type="Animation" id="Animation_etm8d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-0.0021364444, -0.0021364444)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_26ivu"]
+resource_name = "hit"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-0.0021364444, -0.0021364444), Vector2(2.7404618, 2.7404618)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.75686276), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ylv8q"]
+_data = {
+&"RESET": SubResource("Animation_etm8d"),
+&"hit": SubResource("Animation_26ivu")
+}
+
+[node name="hit_fx" type="Node2D"]
+script = ExtResource("1_b8bno")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(-0.0021364444, -0.0021364444)
+texture = ExtResource("1_bpp0j")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ylv8q")
+}
+speed_scale = 3.0
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+modulate = Color(1, 1, 1, 0.57254905)
+emitting = false
+amount = 5
+texture = ExtResource("2_b8bno")
+lifetime = 3.0
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+initial_velocity_min = 300.0
+initial_velocity_max = 1000.0
+damping_min = 10.0
+damping_max = 100.0
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]

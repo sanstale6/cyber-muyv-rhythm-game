@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7s531drj1o0x"]
+
+[ext_resource type="Script" uid="uid://cjuchu6gm31v8" path="res://scripts/judge_text_fx.gd" id="1_hwexb"]
+
+[node name="judge_text_fx" type="Sprite2D"]
+script = ExtResource("1_hwexb")
+duration = 1.5
+peak_scale = 1.25

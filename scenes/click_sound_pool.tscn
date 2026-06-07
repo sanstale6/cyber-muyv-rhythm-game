@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ct062krsyofab"]
+
+[ext_resource type="Script" uid="uid://by2orxmjxakkd" path="res://scripts/click_sound_pool.gd" id="1_2q2ix"]
+
+[node name="click_sound_pool" type="Node"]
+script = ExtResource("1_2q2ix")

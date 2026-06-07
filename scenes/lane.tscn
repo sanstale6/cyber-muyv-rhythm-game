@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://b2ng87js0gs34"]
+
+[ext_resource type="Script" uid="uid://cnks7qnwj6hn8" path="res://scripts/lane.gd" id="1_6c0se"]
+[ext_resource type="Texture2D" uid="uid://bx47r7colmcv" path="res://sprites/round_empty.svg" id="1_i20lb"]
+[ext_resource type="PackedScene" uid="uid://cwvxutgijp7ht" path="res://scenes/note.tscn" id="2_8qan7"]
+
+[node name="lane" type="Node2D" unique_id=1154473707]
+script = ExtResource("1_6c0se")
+note_scene = ExtResource("2_8qan7")
+
+[node name="judge_circle" type="Sprite2D" parent="." unique_id=1748007512]
+texture = ExtResource("1_i20lb")
+
+[node name="spawn_point" type="Node2D" parent="." unique_id=1612919081]
+position = Vector2(323, 0)
+
+[node name="Marker2D" type="Marker2D" parent="spawn_point" unique_id=1669545664]
+
+[node name="notes" type="Node2D" parent="spawn_point" unique_id=1893664411]
+
+[node name="miss_point" type="Node2D" parent="." unique_id=1680848138]
+
+[node name="Marker2D" type="Marker2D" parent="miss_point" unique_id=489444611]
+
+[node name="good_line" type="Line2D" parent="." unique_id=1042046869]
+visible = false
+points = PackedVector2Array(10, -394, 10, 766)
+default_color = Color(0.55130035, 0.9569207, 0.9999998, 1)
+
+[node name="perfect_line" type="Line2D" parent="." unique_id=108580962]
+visible = false
+points = PackedVector2Array(10, -394, 10, 766)
+default_color = Color(0.86007637, 0.7784103, 0.17262822, 1)
+
+[node name="lane_line_center" type="Line2D" parent="." unique_id=1633509137]
+points = PackedVector2Array(0, 0, 65536, 0)
+default_color = Color(1, 1, 1, 0.46666667)
+
+[node name="lane_line_up" type="Line2D" parent="." unique_id=1072194731]
+position = Vector2(0, -166)
+points = PackedVector2Array(0, 0, 65536, 0)
+width = 15.0
+default_color = Color(1, 1, 1, 0.16078432)
+
+[node name="lane_line_down" type="Line2D" parent="." unique_id=850217505]
+position = Vector2(0, 166)
+points = PackedVector2Array(0, 0, 65536, 0)
+width = 15.0
+default_color = Color(1, 1, 1, 0.16078432)
