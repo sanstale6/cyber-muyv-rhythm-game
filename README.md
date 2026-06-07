@@ -1,6 +1,5 @@
 # Easy Zip
 `v1.0`
-
 Write multiple files to a zip.
 
 Ideal for save systems + level editors. 
@@ -46,4 +45,4 @@ Zip.remove("user://data.slot", ["file.json", "screenshot.jpg"])
 
 # Exactly like write() but preserves the previous content if it exists.
 Zip.append("user://data.slot", {"image.jpg": image})
-```
+
